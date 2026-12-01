@@ -26,6 +26,22 @@ their provider key. Client and refresh secrets stay on the host. The retired
 first-party relay is unsupported. Generic token providers receive their stored
 secret record. See [the current distribution guide](docs/npm-distribution.md).
 
+## Try it in a project
+
+Enable the plugin and attach its project credential, then run this example in an OrgSDK action.
+
+```typescript
+// Read up to five open issues from the OrgSDK repository.
+return await github.listIssues({
+  owner: "OrgSDK",
+  repo: "OrgSDK",
+  state: "open",
+  maxResults: 5,
+});
+```
+
+Each issue in the result includes its number, title and link.
+
 ## Historical author-source and hosted-catalogue reference
 
 The material below preserves the original extraction and legacy authoring
@@ -146,12 +162,7 @@ its functions are callable until a credential is connected.
 |---|---|---|
 | `github` | token | Create a classic token at `github.com/settings/tokens`. Grant the **`repo`** scope (add **`workflow`** if you touch Actions files or trigger/rerun workflows). |
 
-Connect it inline from the plugin row (the "set credentials" affordance wires to
-the standard token credential flow), or via the CLI:
-
-```bash
-orgsdk credential set github default ghp_your_token_here
-```
+In Studio, attach the provider token to the project where you will run the example.
 
 ## Manifest & version rules
 

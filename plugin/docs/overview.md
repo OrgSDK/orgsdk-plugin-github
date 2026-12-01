@@ -46,31 +46,17 @@ until a credential is connected.
 |---|---|---|
 | `github` | token | Create a classic token at `github.com/settings/tokens`. Grant the **`repo`** scope (add **`workflow`** if you touch Actions files). |
 
-Connect it inline from the plugin row (the "set credentials" affordance wires
-to the standard token credential flow), or via the CLI:
-
-```bash
-orgsdk credential set github default ghp_your_token_here
-```
+In Studio, attach the provider token to the project where you will run the example.
 
 ## Using it in a workflow
 
 ```typescript
-// Open an issue from structured data
-const issue = await createIssue({
-  owner: "myorg",
-  repo: "myrepo",
-  title: "Bug: checkout fails on Safari",
-  body: "Steps to reproduce...",
-  labels: ["bug", "frontend"],
-});
-
-// Comment on an existing PR
-await addPrComment({
-  owner: "myorg",
-  repo: "myrepo",
-  pullNumber: 42,
-  body: "Deployed to staging ✅",
+// Read up to five open issues from the OrgSDK repository.
+return await github.listIssues({
+  owner: "OrgSDK",
+  repo: "OrgSDK",
+  state: "open",
+  maxResults: 5,
 });
 ```
 

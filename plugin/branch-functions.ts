@@ -135,7 +135,7 @@ export const safeFunctions: SafeFunction[] = [
 			return { ref: data.ref, sha: data.object.sha };
 		},
 		description:
-			"Create a new branch. fromRef defaults to the repo's default branch. Example: createBranch('owner', 'repo', 'feature/new', 'main').",
+			"Create a new branch. fromRef defaults to the repo's default branch.",
 		returnType: "Promise<{ ref: string; sha: string }>",
 		parameters: [
 			{ name: "owner", type: "string" },
